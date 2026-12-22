@@ -224,7 +224,6 @@ button {
 
 .btn-light {
   border-color: rgba(255, 255, 255, 0.75);
-   background: rgba(70, 2, 70, 0.75);
   color: var(--white);
 }
 
@@ -1656,214 +1655,34 @@ button {
   }
 }
 
-@media (max-width: 768px) {
-  .btn-row {
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-  }
+/* Youth Empowerment Fix */
 
-  .btn-row .btn {
-    min-height: 40px;
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-  }
-}
-
-/* ========================================
-   9. YOUTH EMPOWERMENT SECTION
-======================================== */
-
-.youth-empowerment,
 .empowerment-section {
-  padding: 80px 0;
-  background: #efedf3;
-  overflow: hidden;
+  background: var(--tint);
 }
 
-/* Main layout */
-
-.empowerment-container,
-.empowerment-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 50px;
-  width: min(1180px, 92%);
-  margin: 0 auto;
-}
-
-/* Left side */
-
-.empowerment-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-/* Small heading */
-
-.empowerment-label,
-.empowerment-text .eyebrow {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--green-dark);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-/* Main heading */
-
-.empowerment-text h2 {
-  margin: 0 0 20px;
-  color: var(--purple);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.5vw, 3.3rem);
-  line-height: 1.15;
-  text-transform: uppercase;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
-/* Paragraphs */
-
-.empowerment-text p {
-  max-width: 100%;
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.75;
-}
-
-/* Buttons */
-
-.empowerment-buttons,
 .empowerment-text .btn-row {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
+  margin-top: 1.5rem;
 }
-
-.empowerment-buttons .btn,
-.empowerment-text .btn {
-  width: auto;
-  min-height: 40px;
-  padding: 8px 16px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 30px;
-  text-decoration: none;
-}
-
-.empowerment-buttons .btn-green,
-.empowerment-text .btn-green {
-  background: var(--green);
-  color: var(--ink);
-}
-
-.btn-outline {
-  border: 1px solid var(--purple);
-  color: var(--purple);
-  background: transparent;
-}
-
-/* Right side - Cards */
 
 .empowerment-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  align-items: stretch;
-  min-width: 0;
+  gap: 1rem;
 }
 
-.empowerment-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  padding: 24px;
-  background: #fff;
-  border: none;
-  border-top: 4px solid var(--green);
-  border-radius: 16px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-  text-decoration: none;
-  transition: transform 0.25s, box-shadow 0.25s;
+.empowerment-cards > .empowerment-card:last-child {
+  grid-column: 1 / -1;
 }
 
-.empowerment-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-}
-
-/* Card numbers */
-
-.card-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 12px;
-  border-radius: 50%;
-  background: var(--purple);
-  color: white;
-  font-weight: 700;
-}
-
-/* Card headings */
-
-.empowerment-card h3 {
-  margin: 0 0 8px;
-  color: var(--purple);
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  text-transform: uppercase;
-}
-
-/* Card descriptions */
-
-.empowerment-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-/* ========================================
-   TABLET AND MOBILE
-======================================== */
-
-@media (max-width: 900px) {
-  .empowerment-container,
-  .empowerment-content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+@media (max-width: 599px) {
+  .empowerment-text .btn-row {
+    flex-direction: column;
   }
 
-  .youth-empowerment,
-  .empowerment-section {
-    padding: 55px 0;
+  .empowerment-text .btn-row .btn {
+    width: 100%;
   }
 }
 
-@media (max-width: 600px) {
-  .empowerment-cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-  }
-
-  .empowerment-text h2 {
-    font-size: 2.1rem;
-  }
-
-  .empowerment-card {
-    padding: 20px;
-  }
-}
