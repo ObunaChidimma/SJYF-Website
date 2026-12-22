@@ -204,3 +204,53 @@ if (propheticToggle && propheticExtra) {
 // ----- Automatic footer year -----
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
+/* ---------- Slide-in elements ---------- */
+(function () {
+  var items = document.querySelectorAll('.slide-in');
+  if (!items.length || !('IntersectionObserver' in window)) return;
+
+  document.documentElement.classList.add('slide-ready');
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  items.forEach(function (item) { observer.observe(item); });
+})();
+
+/* ---------- Live date and time (Lagos) ---------- */
+(function () {
+  var dateEl = document.getElementById('live-date');
+  var timeEl = document.getElementById('live-time');
+  if (!dateEl || !timeEl) return;
+
+  var dateFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Lagos',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  var timeFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Lagos',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+
+  function tick() {
+    var now = new Date();
+    dateEl.textContent = dateFormat.format(now);
+    timeEl.textContent = timeFormat.format(now).toUpperCase();
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
